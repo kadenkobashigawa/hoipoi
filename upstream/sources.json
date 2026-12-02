@@ -1,0 +1,9 @@
+{
+  "pstack": {
+    "url": "https://github.com/cursor/plugins.git",
+    "path": "pstack",
+    "commit": "2d63484fd8cfee92618c79d2131d5e53822cb40f",
+    "date": "2026-12-02",
+    "files": ["LICENSE", "skills/how"]
+  }
+}

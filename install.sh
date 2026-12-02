@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd)
+mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
+
+link() {
+  local src=$1 dst=$2
+  if [ -L "$dst" ]; then
+    [ "$(readlink "$dst")" = "$src" ] && return 0
+    echo "relinked  $dst (was $(readlink "$dst"))"
+    ln -sfn "$src" "$dst"
+  elif [ -e "$dst" ]; then
+    echo "skipped   $dst: a real file or folder is there; move it aside and re-run"
+  else
+    ln -s "$src" "$dst"
+    echo "linked    $dst"
+  fi
+}
+
+link "$here/upstream/pstack/skills/how" "$HOME/.claude/skills/how"
+
+for agent in "$here"/agents/*.md; do
+  link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
+done
+
+python3 - "$here/hooks/adapter-pointer.sh" "$HOME/.claude/settings.json" <<'EOF'
+import json, pathlib, shutil, sys
+
+command, settings = sys.argv[1], pathlib.Path(sys.argv[2])
+data = json.loads(settings.read_text()) if settings.exists() else {}
+starts = data.setdefault("hooks", {}).setdefault("SessionStart", [])
+if not any(h.get("command") == command for s in starts for h in s.get("hooks", [])):
+    if settings.exists():
+        shutil.copy(settings, settings.with_name("settings.json.hoipoi-backup"))
+    starts.append({"hooks": [{"type": "command", "command": command, "timeout": 5}]})
+    settings.write_text(json.dumps(data, indent=2) + "\n")
+    print(f"hooked    {settings}")
+EOF

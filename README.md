@@ -1,0 +1,47 @@
+# hoipoi
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+## Install
+
+hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
+
+1. Clone it outside `~/.claude`:
+
+   ```bash
+   git clone https://github.com/kadenkobashigawa/hoipoi.git ~/hoipoi
+   ```
+
+2. Run the installer:
+
+   ```bash
+   ~/hoipoi/install.sh
+   ```
+
+   The terminal shows one line per link and one for the hook:
+
+   ```
+   linked    /Users/you/.claude/skills/how
+   linked    /Users/you/.claude/agents/reader.md
+   hooked    /Users/you/.claude/settings.json
+   ```
+
+3. Start a new Claude Code session and type `/how`.
+
+## Usage
+
+| Skill | What it does | From |
+|---|---|---|
+| `/how` | Explains how part of a codebase works, with one read-only subagent that explores and explains. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
+
+Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
+a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
+
+## Thanks
+
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan
+([@poteto](https://github.com/poteto)).
+
+## License
+
+MIT © Kaden Kobashigawa. See [LICENSE](LICENSE). Skills under `upstream/` keep their own licenses.
