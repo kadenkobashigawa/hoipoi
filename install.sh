@@ -29,6 +29,7 @@ link "$here/upstream/pstack/skills/principle-separate-before-serializing-shared-
 link "$here/upstream/pstack/skills/arena" "$HOME/.claude/skills/arena"
 link "$here/upstream/pstack/skills/blast-radius" "$HOME/.claude/skills/blast-radius"
 link "$here/upstream/pstack/skills/architect" "$HOME/.claude/skills/architect"
+link "$here/upstream/pstack/skills/interrogate" "$HOME/.claude/skills/interrogate"
 
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"

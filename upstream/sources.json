@@ -16,7 +16,8 @@
       "skills/principle-separate-before-serializing-shared-state",
       "skills/arena",
       "skills/blast-radius",
-      "skills/architect"
+      "skills/architect",
+      "skills/interrogate"
     ]
   }
 }
