@@ -38,6 +38,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/in-your-own-words` | Restates what Claude thinks your goals are and what problem you're solving, so a misread shows before any work starts. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `/arena` | Has several agents attempt the same job, has a judge from another company score them, then builds one verified result from the best. Its Claude Code patch is `adapter/arena.md`. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `/blast-radius` | Finds what a change could break outside its diff, and proves the one fact that makes it safe by running real code. Its Claude Code patch is `adapter/blast-radius.md`. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
+| `/architect` | Sketches two shapes for a change (types, signatures, module boundaries) before any code, and picks the one where each piece of state has one owner. Its Claude Code patch is `adapter/architect.md`. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `principle-*` | Short rules that other skills cite by name: laziness-protocol, redesign-from-first-principles, prove-it-works and separate-before-serializing-shared-state. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
