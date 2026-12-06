@@ -34,6 +34,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 |---|---|---|
 | `/how` | Explains how part of a codebase works, with one read-only subagent that explores and explains. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `/why` | Explains why code is the way it is, from the commits and PR discussions behind it, citing what the authors wrote. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
+| `/unslop` | Edits writing to cut the habits that make it read as AI-written, keeping its meaning and tone. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
