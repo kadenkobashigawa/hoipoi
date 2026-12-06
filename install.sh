@@ -30,6 +30,8 @@ link "$here/upstream/pstack/skills/arena" "$HOME/.claude/skills/arena"
 link "$here/upstream/pstack/skills/blast-radius" "$HOME/.claude/skills/blast-radius"
 link "$here/upstream/pstack/skills/architect" "$HOME/.claude/skills/architect"
 link "$here/upstream/pstack/skills/interrogate" "$HOME/.claude/skills/interrogate"
+link "$here/upstream/pstack/skills/principle-fix-root-causes" "$HOME/.claude/skills/principle-fix-root-causes"
+link "$here/upstream/pstack/skills/no-comments" "$HOME/.claude/skills/no-comments"
 link "$here/upstream/mattpocock-skills/skills/engineering/domain-modeling" "$HOME/.claude/skills/domain-modeling"
 link "$here/upstream/mattpocock-skills/skills/productivity/grilling" "$HOME/.claude/skills/grilling"
 link "$here/upstream/mattpocock-skills/skills/engineering/codebase-design" "$HOME/.claude/skills/codebase-design"
@@ -38,6 +40,7 @@ link "$here/upstream/mattpocock-skills/skills/engineering/improve-codebase-archi
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
 done
+link "$here/upstream/pstack/agents/comment-sicko.md" "$HOME/.claude/agents/comment-sicko.md"
 
 python3 - "$here/hooks/adapter-pointer.sh" "$HOME/.claude/settings.json" <<'EOF'
 import json, pathlib, shutil, sys
