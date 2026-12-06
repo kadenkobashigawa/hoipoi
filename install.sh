@@ -27,6 +27,7 @@ link "$here/upstream/pstack/skills/principle-redesign-from-first-principles" "$H
 link "$here/upstream/pstack/skills/principle-prove-it-works" "$HOME/.claude/skills/principle-prove-it-works"
 link "$here/upstream/pstack/skills/principle-separate-before-serializing-shared-state" "$HOME/.claude/skills/principle-separate-before-serializing-shared-state"
 link "$here/upstream/pstack/skills/arena" "$HOME/.claude/skills/arena"
+link "$here/upstream/pstack/skills/blast-radius" "$HOME/.claude/skills/blast-radius"
 
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
