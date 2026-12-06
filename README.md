@@ -41,6 +41,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/architect` | Sketches two shapes for a change (types, signatures, module boundaries) before any code, and picks the one where each piece of state has one owner. Its Claude Code patch is `adapter/architect.md`. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `/interrogate` | Has adversary agents from Anthropic and OpenAI try to break a change or design, and reports only the findings a run proves. Its Claude Code patch is `adapter/interrogate.md`. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `principle-*` | Short rules that other skills cite by name: laziness-protocol, redesign-from-first-principles, prove-it-works and separate-before-serializing-shared-state. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
+| `/domain-modeling` | Builds a project's shared vocabulary while you design: challenges vague or clashing terms, keeps `GLOSSARY.md` current, and records hard-to-reverse decisions as ADRs. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
@@ -49,6 +50,9 @@ a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
 
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan
 ([@poteto](https://github.com/poteto)).
+
+[skills](https://github.com/mattpocock/skills) by Matt Pocock
+([@mattpocock](https://github.com/mattpocock)).
 
 ## License
 
