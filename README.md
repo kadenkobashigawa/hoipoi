@@ -42,6 +42,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/interrogate` | Has adversary agents from Anthropic and OpenAI try to break a change or design, and reports only the findings a run proves. Its Claude Code patch is `adapter/interrogate.md`. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `principle-*` | Short rules that other skills cite by name: laziness-protocol, redesign-from-first-principles, prove-it-works and separate-before-serializing-shared-state. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `/domain-modeling` | Builds a project's shared vocabulary while you design: challenges vague or clashing terms, keeps `GLOSSARY.md` current, and records hard-to-reverse decisions as ADRs. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
+| `/grilling` | Interviews you about a plan in rounds, each question with a recommended answer, looking facts up itself and leaving the decisions to you, until you confirm a shared understanding. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
