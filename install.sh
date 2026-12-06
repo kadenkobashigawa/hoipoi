@@ -21,6 +21,7 @@ link() {
 link "$here/upstream/pstack/skills/how" "$HOME/.claude/skills/how"
 link "$here/upstream/pstack/skills/why" "$HOME/.claude/skills/why"
 link "$here/upstream/pstack/skills/unslop" "$HOME/.claude/skills/unslop"
+link "$here/upstream/pstack/skills/in-your-own-words" "$HOME/.claude/skills/in-your-own-words"
 
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
