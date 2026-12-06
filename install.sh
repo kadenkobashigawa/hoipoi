@@ -31,6 +31,7 @@ link "$here/upstream/pstack/skills/blast-radius" "$HOME/.claude/skills/blast-rad
 link "$here/upstream/pstack/skills/architect" "$HOME/.claude/skills/architect"
 link "$here/upstream/pstack/skills/interrogate" "$HOME/.claude/skills/interrogate"
 link "$here/upstream/pstack/skills/principle-fix-root-causes" "$HOME/.claude/skills/principle-fix-root-causes"
+link "$here/upstream/pstack/skills/principle-encode-lessons-in-structure" "$HOME/.claude/skills/principle-encode-lessons-in-structure"
 link "$here/upstream/pstack/skills/no-comments" "$HOME/.claude/skills/no-comments"
 link "$here/upstream/mattpocock-skills/skills/engineering/domain-modeling" "$HOME/.claude/skills/domain-modeling"
 link "$here/upstream/mattpocock-skills/skills/productivity/grilling" "$HOME/.claude/skills/grilling"

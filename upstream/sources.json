@@ -20,7 +20,8 @@
       "skills/interrogate",
       "skills/principle-fix-root-causes",
       "skills/no-comments",
-      "agents/comment-sicko.md"
+      "agents/comment-sicko.md",
+      "skills/principle-encode-lessons-in-structure"
     ]
   },
   "mattpocock-skills": {
