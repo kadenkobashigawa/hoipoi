@@ -22,6 +22,10 @@ link "$here/upstream/pstack/skills/how" "$HOME/.claude/skills/how"
 link "$here/upstream/pstack/skills/why" "$HOME/.claude/skills/why"
 link "$here/upstream/pstack/skills/unslop" "$HOME/.claude/skills/unslop"
 link "$here/upstream/pstack/skills/in-your-own-words" "$HOME/.claude/skills/in-your-own-words"
+link "$here/upstream/pstack/skills/principle-laziness-protocol" "$HOME/.claude/skills/principle-laziness-protocol"
+link "$here/upstream/pstack/skills/principle-redesign-from-first-principles" "$HOME/.claude/skills/principle-redesign-from-first-principles"
+link "$here/upstream/pstack/skills/principle-prove-it-works" "$HOME/.claude/skills/principle-prove-it-works"
+link "$here/upstream/pstack/skills/principle-separate-before-serializing-shared-state" "$HOME/.claude/skills/principle-separate-before-serializing-shared-state"
 
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"

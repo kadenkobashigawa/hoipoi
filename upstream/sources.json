@@ -4,6 +4,16 @@
     "path": "pstack",
     "commit": "2d63484fd8cfee92618c79d2131d5e53822cb40f",
     "date": "2026-12-02",
-    "files": ["LICENSE", "skills/how", "skills/why", "skills/unslop", "skills/in-your-own-words"]
+    "files": [
+      "LICENSE",
+      "skills/how",
+      "skills/why",
+      "skills/unslop",
+      "skills/in-your-own-words",
+      "skills/principle-laziness-protocol",
+      "skills/principle-redesign-from-first-principles",
+      "skills/principle-prove-it-works",
+      "skills/principle-separate-before-serializing-shared-state"
+    ]
   }
 }

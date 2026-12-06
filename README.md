@@ -36,6 +36,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/why` | Explains why code is the way it is, from the commits and PR discussions behind it, citing what the authors wrote. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `/unslop` | Edits writing to cut the habits that make it read as AI-written, keeping its meaning and tone. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 | `/in-your-own-words` | Restates what Claude thinks your goals are and what problem you're solving, so a misread shows before any work starts. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
+| `principle-*` | Short rules that other skills cite by name: laziness-protocol, redesign-from-first-principles, prove-it-works and separate-before-serializing-shared-state. | [pstack](https://github.com/cursor/plugins/tree/main/pstack) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
