@@ -60,6 +60,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/tdd` | The red-then-green loop: one failing test, then just enough code to pass it, only at seams agreed with you first. It bans tests tied to internals, tests that recompute the expected answer, and writing all the tests before the code; mocks go only at system edges. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/diagnosing-bugs` | A loop for hard bugs and slowdowns: first build a fast, repeatable command that fails on this exact bug, then shrink the repro, rank testable guesses, probe one variable at a time, and fix it with a regression test. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/to-spec` | Turns the conversation into a spec without interviewing you: agrees the test seams with you, then publishes problem, solution, user stories, implementation and testing decisions, and out-of-scope to the tracker. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
+| `/to-tickets` | Splits a spec or plan into thin end-to-end tickets, each with its blocking tickets, checks the split with you, then publishes them to the tracker. A wide refactor is sequenced as expand, migrate in batches, then contract. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
