@@ -119,7 +119,7 @@ check 'K21 images.sh with no command prints all four commands, build marked for 
 # build.sh, with the compiler and signer stubbed, leaves one app: the one it installs into HOME...
 rm -rf $tmp/b; mkdir -p $tmp/b/w/mac/build/Robovac.app $tmp/b/home $tmp/b/bin
 rsync -a --exclude build $w/app/ $tmp/b/w/app/; cp $w/mac/{build.sh,images.sh,images.lock,Info.plist,AppIcon.icns} $tmp/b/w/mac/
-plutil -replace CFBundleIdentifier -string com.kstack.robovac-test-pack $tmp/b/w/mac/Info.plist
+plutil -replace CFBundleIdentifier -string com.hoipoi.robovac-test-pack $tmp/b/w/mac/Info.plist
 installed=$tmp/b/home/Applications/Robovac.app
 mkdir -p $tmp/b/w/app/build; echo stub > $tmp/b/w/app/build/data.js; cut -d' ' -f1 $w/mac/images.lock > $tmp/b/w/app/build/.pack
 printf '#!/bin/sh\nwhile [ "$1" != -o ]; do shift; done\ntouch "$2"\n' > $tmp/b/bin/swiftc

@@ -7,7 +7,7 @@
   <key>CFBundleDisplayName</key>
   <string>Robovac</string>
   <key>CFBundleIdentifier</key>
-  <string>com.kstack.robovac</string>
+  <string>com.hoipoi.robovac</string>
   <key>CFBundleExecutable</key>
   <string>Robovac</string>
   <key>CFBundlePackageType</key>

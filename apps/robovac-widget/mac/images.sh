@@ -74,7 +74,7 @@ fetch)
   mkdir -p "$here/build"
   tmp=$(mktemp -d "$here/build/fetch.XXXXXX")
   trap 'rm -rf "$tmp"' EXIT
-  curl -fsSL -o "$tmp/$name.tar.gz" "https://github.com/kadenkobashigawa/kstack/releases/download/$name/$name.tar.gz" ||
+  curl -fsSL -o "$tmp/$name.tar.gz" "https://github.com/kadenkobashigawa/hoipoi/releases/download/$name/$name.tar.gz" ||
     { echo "images: could not download $name.tar.gz" >&2; exit 1; }
   echo "$sum  $tmp/$name.tar.gz" | shasum -a 256 -c - >/dev/null ||
     { echo "images: $name.tar.gz does not match images.lock's checksum" >&2; exit 1; }
@@ -120,7 +120,7 @@ publish)
   trap 'rm -rf "$tmp"' EXIT
   tar -czf "$tmp/$name.tar.gz" -C "$widget/app" build
   sum=$(shasum -a 256 "$tmp/$name.tar.gz" | cut -d' ' -f1)
-  gh release create "$name" "$tmp/$name.tar.gz" --repo kadenkobashigawa/kstack \
+  gh release create "$name" "$tmp/$name.tar.gz" --repo kadenkobashigawa/hoipoi \
     --title "Robovac images $key" --notes "The house images for the Robovac app, fetched by mac/build.sh."
   echo "$name $sum" > "$lock"
   echo "images: published $name"
