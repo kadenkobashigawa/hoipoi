@@ -47,7 +47,8 @@
       "skills/engineering/wayfinder",
       "skills/productivity/writing-for-agents",
       "skills/engineering/pr",
-      "skills/engineering/tdd"
+      "skills/engineering/tdd",
+      "skills/engineering/diagnosing-bugs"
     ]
   }
 }
