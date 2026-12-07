@@ -35,6 +35,7 @@ link "$here/upstream/pstack/skills/principle-encode-lessons-in-structure" "$HOME
 link "$here/upstream/pstack/skills/no-comments" "$HOME/.claude/skills/no-comments"
 link "$here/upstream/pstack/skills/no-prose" "$HOME/.claude/skills/no-prose"
 link "$here/upstream/pstack/skills/sharpen" "$HOME/.claude/skills/sharpen"
+link "$here/upstream/pstack/skills/reframe" "$HOME/.claude/skills/reframe"
 link "$here/upstream/mattpocock-skills/skills/engineering/domain-modeling" "$HOME/.claude/skills/domain-modeling"
 link "$here/upstream/mattpocock-skills/skills/productivity/grilling" "$HOME/.claude/skills/grilling"
 link "$here/upstream/mattpocock-skills/skills/engineering/codebase-design" "$HOME/.claude/skills/codebase-design"
