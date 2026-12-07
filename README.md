@@ -65,6 +65,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/to-spec` | Turns the conversation into a spec without interviewing you: agrees the test seams with you, then publishes problem, solution, user stories, implementation and testing decisions, and out-of-scope to the tracker. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/to-tickets` | Splits a spec or plan into thin end-to-end tickets, each with its blocking tickets, checks the split with you, then publishes them to the tracker. A wide refactor is sequenced as expand, migrate in batches, then contract. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/implement` | Builds one ticket or a spec with tdd at the agreed seams, runs the type checker and tests, commits to the current branch, then runs code-review and commits the fixes on top. Branch off main first. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
+| `/retro` | Reviews one coding session and ranks fixes to the agent's setup: navigation, automated checks, coding standards, AGENTS.md size, expensive tool calls, no-op instructions and missing information. It suggests; it changes nothing. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
