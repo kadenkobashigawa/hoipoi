@@ -56,6 +56,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/setup-matt-pocock-skills` | One-time setup per repo for Matt's skills: picks the issue tracker (GitHub, GitLab or local Markdown), sets the `GLOSSARY.md` and ADR layout, writes `docs/agents/` and adds an `## Agent skills` block to CLAUDE.md. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/wayfinder` | Plans work too big for one session as a map of decision tickets on the issue tracker (research, prototype, grilling or task), settling one ticket per session until nothing is left to decide. It plans; it doesn't build. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/writing-for-agents` | A reference for writing anything an agent reads (skills, CLAUDE.md, docs reached by a pointer): wording the lines that say when to reach material, what stays inline and what moves behind a pointer, clear "done" criteria, and pruning. It starts itself whenever a skill or CLAUDE.md is written. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
+| `/pr` | The template for a PR body: a Summary with the smallest visual that makes the point, before-and-after Evidence, and Merge Danger (one-way or two-way door, and blast radius). It starts itself whenever a PR body is written. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
