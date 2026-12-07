@@ -47,6 +47,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/grilling` | Interviews you about a plan in rounds, each question with a recommended answer, looking facts up itself and leaving the decisions to you, until you confirm a shared understanding. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/codebase-design` | Gives Claude one vocabulary for code structure (module, interface, depth, seam, adapter), with guides for deepening shallow modules and for comparing several radically different interfaces. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/improve-codebase-architecture` | Finds shallow modules in the code that changes most, shows refactor candidates as an HTML report with before-and-after diagrams, then grills you on the one you pick. It never changes code. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
+| `/code-review` | Reviews the changes since a point you name on two axes, in two fresh agents: the repo's written standards plus 12 Fowler smells, and the issue or spec it was built for. It reports them side by side, never merged. It replaces Claude Code's built-in /code-review. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
