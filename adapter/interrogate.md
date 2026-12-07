@@ -11,17 +11,10 @@ Where this file and the skill disagree, this file wins.
   The Skill tool refuses arena.
 - "Read the `interrogate reviewers` line in place of `arena runners`"
   → no such rule here. Use the runners `arena.md` gives,
-  plus Codex in the seat `arena.md` drops.
-  Give Codex its own worktree with `git worktree add <scratchpad path> HEAD`,
-  apply the uncommitted changes there, then run it in the background:
+  plus Codex in Gemini's seat, which has no Claude Code model.
+  Give Codex its own worktree like the others, then run it in the background:
   `codex exec -m gpt-6.2-astra -s workspace-write -C <worktree> -o <file> "<brief>"`,
   and read `<file>`. If Astra fails, use `-m gpt-6.2-sol`.
   If that fails too, run without Codex and say so.
-  After Verify, remove it with `git worktree remove --force <worktree>`.
-- "Copy the scope's uncommitted changes into each worktree"
-  → an Agent worktree doesn't carry uncommitted changes. Before spawning,
-  write `git diff HEAD --binary` to a patch file in the scratchpad,
-  and list untracked files with `git ls-files -o --exclude-standard`.
-  Tell each adversary to `git apply` the patch and copy those files in first.
 - "Spawn each adversary as `generalPurpose`"
   → `subagent_type: "general-purpose"`.
