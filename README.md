@@ -61,6 +61,7 @@ hoipoi needs [Claude Code](https://claude.com/claude-code), `git` and `python3`.
 | `/diagnosing-bugs` | A loop for hard bugs and slowdowns: first build a fast, repeatable command that fails on this exact bug, then shrink the repro, rank testable guesses, probe one variable at a time, and fix it with a regression test. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/to-spec` | Turns the conversation into a spec without interviewing you: agrees the test seams with you, then publishes problem, solution, user stories, implementation and testing decisions, and out-of-scope to the tracker. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 | `/to-tickets` | Splits a spec or plan into thin end-to-end tickets, each with its blocking tickets, checks the split with you, then publishes them to the tracker. A wide refactor is sequenced as expand, migrate in batches, then contract. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
+| `/implement` | Builds one ticket or a spec with tdd at the agreed seams, runs the type checker and tests, commits to the current branch, then runs code-review and commits the fixes on top. Branch off main first. | [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.
