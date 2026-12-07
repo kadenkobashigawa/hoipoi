@@ -58,22 +58,39 @@ link "$here/upstream/mattpocock-skills/skills/engineering/to-tickets" "$HOME/.cl
 link "$here/upstream/mattpocock-skills/skills/engineering/implement" "$HOME/.claude/skills/implement"
 link "$here/upstream/mattpocock-skills/skills/engineering/retro" "$HOME/.claude/skills/retro"
 link "$here/upstream/mattpocock-skills/skills/engineering/wizard" "$HOME/.claude/skills/wizard"
+link "$here/upstream/mattpocock-skills/skills/misc/git-guardrails-claude-code" "$HOME/.claude/skills/git-guardrails-claude-code"
+link "$here/skills/robovac" "$HOME/.claude/skills/robovac"
+link "$here/skills/sweep" "$HOME/.claude/skills/sweep"
+link "$here/skills/study" "$HOME/.claude/skills/study"
+link "$here/skills/write-report" "$HOME/.claude/skills/write-report"
 
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
 done
 link "$here/upstream/pstack/agents/comment-sicko.md" "$HOME/.claude/agents/comment-sicko.md"
 
-python3 - "$here/hooks/adapter-pointer.sh" "$HOME/.claude/settings.json" <<'EOF'
+python3 - "$here/hooks/adapter-pointer.sh" "$here/hooks/hooks.json" "$HOME/.claude/settings.json" <<'EOF'
 import json, pathlib, shutil, sys
 
-command, settings = sys.argv[1], pathlib.Path(sys.argv[2])
+pointer, wanted, settings = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
 data = json.loads(settings.read_text()) if settings.exists() else {}
-starts = data.setdefault("hooks", {}).setdefault("SessionStart", [])
-if not any(h.get("command") == command for s in starts for h in s.get("hooks", [])):
+hooks = data.setdefault("hooks", {})
+want = json.loads(wanted.read_text())["hooks"]
+want.setdefault("SessionStart", []).append({"hooks": [{"type": "command", "command": pointer, "timeout": 5}]})
+added = []
+for event, entries in want.items():
+    have = hooks.setdefault(event, [])
+    for entry in entries:
+        matcher = entry.get("matcher", "")
+        present = {h.get("command") for e in have if e.get("matcher", "") == matcher for h in e.get("hooks", [])}
+        missing = [h for h in entry["hooks"] if h["command"] not in present]
+        if missing:
+            have.append({**({"matcher": matcher} if matcher else {}), "hooks": missing})
+            added += [f"{event}: {h['command']}" for h in missing]
+if added:
     if settings.exists():
         shutil.copy(settings, settings.with_name("settings.json.hoipoi-backup"))
-    starts.append({"hooks": [{"type": "command", "command": command, "timeout": 5}]})
     settings.write_text(json.dumps(data, indent=2) + "\n")
-    print(f"hooked    {settings}")
+    for line in added:
+        print(f"hooked    {line}")
 EOF

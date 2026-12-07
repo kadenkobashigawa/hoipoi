@@ -56,7 +56,8 @@
       "skills/engineering/to-tickets",
       "skills/engineering/implement",
       "skills/engineering/retro",
-      "skills/engineering/wizard"
+      "skills/engineering/wizard",
+      "skills/misc/git-guardrails-claude-code"
     ]
   }
 }
