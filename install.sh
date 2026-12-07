@@ -44,6 +44,7 @@ link "$here/upstream/mattpocock-skills/skills/engineering/code-review" "$HOME/.c
 link "$here/upstream/mattpocock-skills/skills/engineering/research" "$HOME/.claude/skills/research"
 link "$here/upstream/mattpocock-skills/skills/engineering/prototype" "$HOME/.claude/skills/prototype"
 link "$here/upstream/mattpocock-skills/skills/engineering/setup-matt-pocock-skills" "$HOME/.claude/skills/setup-matt-pocock-skills"
+link "$here/upstream/mattpocock-skills/skills/engineering/wayfinder" "$HOME/.claude/skills/wayfinder"
 
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
