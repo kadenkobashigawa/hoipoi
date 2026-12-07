@@ -46,7 +46,8 @@
       "skills/engineering/setup-matt-pocock-skills",
       "skills/engineering/wayfinder",
       "skills/productivity/writing-for-agents",
-      "skills/engineering/pr"
+      "skills/engineering/pr",
+      "skills/engineering/tdd"
     ]
   }
 }
