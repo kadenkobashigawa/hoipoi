@@ -4,7 +4,7 @@ A reviewer from another vendor, which did none of the work, reviews the finished
 document.[^independent] Give it the document and [requirements-writing.md](requirements-writing.md).
 Run it read-only with web search:
 
-`codex --search exec -m gpt-6.2-astra -s read-only -C <folder of the two files> -o <file> "<brief>"`
+`codex --search exec --skip-git-repo-check -m gpt-6.2-astra -s read-only -C <folder of the two files> -o <file> "<brief>" < /dev/null`
 
 If Astra fails, use `-m gpt-6.2-sol`. If Codex is missing, use a fresh subagent and say so in the
 report. The brief asks for findings by requirement ID:
