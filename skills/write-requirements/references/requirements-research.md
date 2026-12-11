@@ -8,22 +8,28 @@
    own words, citing the sentences it rests on. Take every number from a recorded sentence. Use a
    regulation's sentence as written. Where the sentences disagree or leave a number open, mark the
    requirement as a choice. Each requirement is:[^incose]
-   - **Necessary:** the feature cannot do without it.
-   - **Appropriate:** its detail fits the level of what it applies to.
-   - **Unambiguous:** it can be read only one way.
-   - **Complete:** it can be understood on its own.
-   - **Singular:** it states one thing.
-   - **Feasible:** it can be met within cost, schedule, technical, legal and safety limits, at
-     acceptable risk.
-   - **Verifiable:** a test or inspection can show it is met.
-   - **Correct:** it says what its sentences say.
+   - **Necessary:** it defines something essential to satisfy a need, source or parent
+     requirement.
+   - **Appropriate:** its intent and detail suit the level of the entity it refers to.
+   - **Unambiguous:** every intended reader can interpret it in only one way.
+   - **Complete:** it describes what is needed without needing other information.
+   - **Singular:** it states a single capability, characteristic, constraint or quality factor.
+   - **Feasible:** it can be realized within constraints such as cost, schedule, technical,
+     legal, ethical and safety, with acceptable risk.
+   - **Verifiable:** its realization can be verified to the approving authority's satisfaction.
+   - **Correct:** it accurately represents the need or source it came from.
 
    The requirements together are:[^incose]
-   - **Complete:** they cover everything the feature must do, with nothing left open.
-   - **Consistent:** none conflict or overlap, and units and terms are the same throughout.
-   - **Feasible:** all of them can be met together.
-   - **Comprehensible:** what the feature must do, and how it fits the larger system, is clear.
-   - **Able to be validated:** meeting them all gives the feature what it needs.
+   - **Complete:** they stand alone, describing every needed capability, characteristic,
+     constraint and quality factor.
+   - **Consistent:** each is unique, free of conflict and overlap with the others, with the same
+     units and measurement systems throughout.
+   - **Feasible:** they can be realized within constraints such as cost, schedule and technical,
+     with acceptable risk.
+   - **Comprehensible:** what is expected of the entity, and how it relates to the larger system,
+     is clear.
+   - **Able to be validated:** meeting them achieves the needs and higher-level requirements,
+     within constraints, with acceptable risk.
 
    Done when every requirement, and the set, has every characteristic on both lists.
 
