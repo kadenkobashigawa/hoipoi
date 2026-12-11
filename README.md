@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-hoipoi is a set of Claude Code skills ported from pstack and Matt Pocock's skills, plus four of its own.
+hoipoi is a set of Claude Code skills ported from pstack and Matt Pocock's skills, plus five of its own.
 
 ## Install
 
@@ -80,6 +80,7 @@ Line Tools.
 | `/sweep` | Moves a git project's proven leftovers, such as tagged caches and merged idle worktrees, into a bin under `~/.sweep`, and empties bin batches older than 30 days. | this repo |
 | `/study` | Builds an interactive mind map of one scope, such as code, a skill or notes, beside the chat, then walks you through it or writes hover cards for it. | this repo |
 | `/write-report` | Writes a report or manual in Markdown and renders it to a numbered US Letter PDF and a matching web page, with a title page, contents, appendices and a glossary. | this repo |
+| `/write-requirements` | Researches a settled feature's requirements from primary sources, settles the open choices with you, writes them as sourced, testable shall-statements, and has a reviewer from another vendor check them. | this repo |
 
 Skills from other authors stay unmodified under `upstream/`. Each one written for another tool has
 a Claude Code patch in `adapter/`, which Claude reads before it runs the skill.

@@ -63,6 +63,7 @@ link "$here/skills/robovac" "$HOME/.claude/skills/robovac"
 link "$here/skills/sweep" "$HOME/.claude/skills/sweep"
 link "$here/skills/study" "$HOME/.claude/skills/study"
 link "$here/skills/write-report" "$HOME/.claude/skills/write-report"
+link "$here/skills/write-requirements" "$HOME/.claude/skills/write-requirements"
 
 for agent in "$here"/agents/*.md; do
   link "$agent" "$HOME/.claude/agents/$(basename "$agent")"
