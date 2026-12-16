@@ -35,8 +35,8 @@
   "mattpocock-skills": {
     "url": "https://github.com/mattpocock/skills.git",
     "path": "",
-    "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-    "date": "2026-12-06",
+    "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+    "date": "2026-12-16",
     "files": [
       "LICENSE",
       "skills/engineering/domain-modeling",
