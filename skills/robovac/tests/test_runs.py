@@ -10,7 +10,8 @@ S1 to S5 say which prompts make a robovac session, S3 through the Skill tool by 
 plugin's. W1 to W6 hold the rule that a run is open while a turn is in progress, loop or not, and
 ends when the turn does, and W8 ends one silent for twelve hours. W7 and W9 to W16 keep a session
 known through a trim of the log, and forget it once a week passes unheard from. W17 drops a pass
-robovac refused, so the session's later turns open no run. E1 to E8 check that
+robovac refused, so the session's later turns open no run, and W18 keeps a session known whose
+earlier pass ran. E1 to E8 check that
 Esc is read from the transcript's own interrupt line, never from text that quotes it, E9 counts an
 Esc as hearing from the session, E10 ends a run at its first Esc, and E11 reads every line in
 esc_lines.json, which Runs.swift's own test reads too, at the time it names: Esc lines, and replies
@@ -351,11 +352,23 @@ def w17_a_dropped_pass_is_not_a_run(tmp: Path) -> None:
     log.hook('Stop')
     log.hook('UserPromptSubmit', prompt='what is the bug review workflow?')
     log.hook('Stop')
-    idle = log.run('drop', sid='b').strip()
+    no_run = log.run('drop', sid='b').strip()
     check('W17 drop ends a pass robovac refused, and the session\'s later turns open no run',
-          log.events() == ['start', 'end:did not run'] and dropped == 'dropped'
-          and log.events('b') == [] and idle == 'no robovac run in this session, nothing dropped',
-          f'{log.events()} {dropped!r} {log.events("b")} {idle!r}')
+          log.events() == ['start', 'end:refused'] and dropped == 'dropped'
+          and log.events('b') == [] and no_run == 'no robovac run in this session, nothing dropped',
+          f'{log.events()} {dropped!r} {log.events("b")} {no_run!r}')
+
+
+def w18_a_drop_keeps_an_earlier_pass(tmp: Path) -> None:
+    log = Log(tmp, 'w18')
+    log.hook('UserPromptSubmit', prompt='/loop 12h /robovac')
+    log.hook('Stop')
+    log.hook('UserPromptSubmit', prompt='/loop 12h /robovac')
+    log.run('drop', sid='a')
+    log.hook('Stop')
+    log.hook('UserPromptSubmit', prompt='yes to all six')
+    check('W18 a drop forgets only the pass it ends, so a session with an earlier pass stays known',
+          log.events() == ['start', 'end:finished', 'start', 'end:refused', 'start'], str(log.events()))
 
 
 # ── say and live ────────────────────────────────────────────────────────────
@@ -589,7 +602,7 @@ if __name__ == '__main__':
                    w11_a_week_unheard_is_forgotten, w12_six_days_idle_is_still_known,
                    w13_went_quiet_is_not_hearing, w14_closing_a_forgotten_session_logs_nothing,
                    w15_trim_counts_no_went_quiet_as_heard, w16_a_say_is_hearing,
-                   w17_a_dropped_pass_is_not_a_run,
+                   w17_a_dropped_pass_is_not_a_run, w18_a_drop_keeps_an_earlier_pass,
                    e1_start_marks_the_transcript, e2_esc_after_start_is_an_interrupt,
                    e3_quoted_mark_is_not_esc, e4_esc_before_the_start_stays_behind,
                    e5_esc_as_plain_text_content, e6_esc_then_a_wake_through_the_skill,

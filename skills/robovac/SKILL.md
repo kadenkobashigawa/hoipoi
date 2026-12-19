@@ -12,11 +12,10 @@ with `git add -N`, so it shows in the diff.
 
 ## Start
 
-1. If the current branch is `main` or `master`, stop: robovac runs in a worktree session. If
-   `git status --porcelain --untracked-files=no` prints anything, stop: an earlier pass waits on
-   review. Before either stop, run `${CLAUDE_SKILL_DIR}/scripts/runs.py drop`, so the session's
-   robot docks for good. Otherwise `git rebase main` (or `master`), so the pass starts from current
-   code.
+1. If the current branch is `main` or `master`, run `${CLAUDE_SKILL_DIR}/scripts/runs.py drop`
+   and stop: robovac runs in a worktree session. If `git status --porcelain --untracked-files=no`
+   prints anything, run `runs.py drop` and stop: an earlier pass waits on review. Otherwise
+   `git rebase main` (or `master`), so the pass starts from current code.
 2. `${CLAUDE_SKILL_DIR}/scripts/runs.py say "<what this pass will do, in one plain line>"`.
 3. `<target>` is the file or folder `$ARGUMENTS` names, else the main worktree's root. Make the run
    folder: `D="$(git rev-parse --path-format=absolute --git-common-dir)/robovac" && mkdir -p "$D" && R="$(mktemp -d "$D/$(date +%Y-%m-%d-%H%M)-XXXXXX")" && echo "$R"`.
