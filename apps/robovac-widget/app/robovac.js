@@ -707,7 +707,8 @@
   win.append(tip);
   let tipping = null;
   const WHY = { finished: 'Finished', interrupted: 'Interrupted', 'waiting on you': 'Waiting on you',
-    'session closed': 'Its session closed', 'went quiet': 'Went quiet for twelve hours' };
+    'session closed': 'Its session closed', refused: 'Robovac refused to start here',
+    'went quiet': 'Went quiet for twelve hours' };
 
   let pointer = null;
 
@@ -726,7 +727,7 @@
     tip.replaceChildren();
     const line = document.createElement('div');
     line.className = 'tip-say';
-    line.textContent = say || 'No line from the agent yet';
+    line.textContent = say || 'No line from the agent yet.';
     tip.append(line);
     if (why) {
       const stop = document.createElement('div');
