@@ -3,7 +3,7 @@
 Upstream: pstack `skills/poteto-mode/playbooks/eval.md`, commit aa9d1df (2026-12-04).
 Where this file and the playbook disagree, this file wins.
 
-- "Spawn N parallel candidates on different models per the **arena** skill's Phase B"
+- "**Spawn N parallel candidates** on different models per the **arena** skill's Phase B"
   → not as subagents: a subagent always has your own skills, so it can't run a bare variant.
   `--setting-sources project` leaves out your user-level skills, agents, hooks and CLAUDE.md.
   Start each candidate in the background from its worktree:

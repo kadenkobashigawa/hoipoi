@@ -78,7 +78,14 @@ data = json.loads(settings.read_text()) if settings.exists() else {}
 hooks = data.setdefault("hooks", {})
 want = json.loads(wanted.read_text())["hooks"]
 want.setdefault("SessionStart", []).append({"hooks": [{"type": "command", "command": pointer, "timeout": 5}]})
-added = []
+added, removed = [], []
+starts = hooks.get("SessionStart", [])
+for entry in starts:
+    stale = [h for h in entry.get("hooks", []) if h.get("command", "").endswith("/hooks/adapter-pointer.sh") and h["command"] != pointer]
+    if stale:
+        entry["hooks"] = [h for h in entry["hooks"] if h not in stale]
+        removed += [f"SessionStart: {h['command']}" for h in stale]
+starts[:] = [e for e in starts if e.get("hooks") != []]
 for event, entries in want.items():
     have = hooks.setdefault(event, [])
     for entry in entries:
@@ -88,10 +95,12 @@ for event, entries in want.items():
         if missing:
             have.append({**({"matcher": matcher} if matcher else {}), "hooks": missing})
             added += [f"{event}: {h['command']}" for h in missing]
-if added:
+if added or removed:
     if settings.exists():
         shutil.copy(settings, settings.with_name("settings.json.hoipoi-backup"))
     settings.write_text(json.dumps(data, indent=2) + "\n")
+    for line in removed:
+        print(f"unhooked  {line}")
     for line in added:
         print(f"hooked    {line}")
 EOF

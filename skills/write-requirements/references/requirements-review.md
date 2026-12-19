@@ -13,8 +13,8 @@ report. The brief asks for findings by requirement ID:
 2. Each source that says something other than what its requirement claims. It opens every source.
 3. Each rule in requirements-writing.md that a requirement breaks.
 
-Fix each finding. Take a finding that changes what a requirement means to the owner. Done when
-every finding is fixed or taken to the owner.
+Fix each finding, except one that changes what a requirement means: take that to the owner. Done
+when every finding is fixed or taken to the owner.
 
 [^independent]: FDA, *General Principles of Software Validation* (2002), 4.9: "Self-validation is
     extremely difficult. When possible, an independent evaluation is always better".

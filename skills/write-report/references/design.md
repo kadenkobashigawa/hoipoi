@@ -69,8 +69,8 @@ underline or box.
 
 Times stands in for TeX Gyre Termes, the Times clone Sphinx's LaTeX output uses (Sphinx,
 `sphinx.sty`), and Menlo for code. Where neither Times nor Times New Roman is installed, the
-stylesheet falls back to TeX Gyre Termes, then Liberation Serif, then any serif, and to DejaVu
-Sans Mono for code. Page breaks can then fall differently.
+stylesheet falls back to TeX Gyre Termes, then Liberation Serif, then any serif, and code falls back
+to Courier New, then DejaVu Sans Mono. Page breaks can then fall differently.
 
 The renderer sets headings and captions in title case. The source is written in sentence case.
 Bold marks only headings, labels, captions and glossary terms, and running text stays regular

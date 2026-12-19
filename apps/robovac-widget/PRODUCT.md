@@ -38,7 +38,7 @@ while its robot is hovered. Nothing else of the run shows: no task lists, no pro
   closes, or when something waits on you, so a loop waiting for its next wake is docked. A run heard
   nothing from for twelve hours counts as gone quiet.
 - **Waits:** anything that stops the agent's flow docks it: a question or an MCP form as it opens,
-  and a permission prompt or an MCP link left about six seconds, so a prompt approved at once, as
+  and a permission prompt or an MCP link left open about six seconds, so a prompt approved at once, as
   auto mode approves, never sends it home. A wait outranks background work, since the ! means it
   needs you, but not the turn's own: a prompt from an agent known to run in the background docks the
   robot only once the turn has ended.
@@ -159,7 +159,7 @@ while its robot is hovered. Nothing else of the run shows: no task lists, no pro
 
 ## Evidence on Hand
 
-- `screenshots/`: a still of the window and a GIF of it running, which the README shows.
+- `screenshots/`: a still of the window, which the README shows, and a GIF of it running.
 - The generated house images, in the release pack `mac/images.lock` names.
 
 The shared illustrations are mood references, not material to trace or ship.

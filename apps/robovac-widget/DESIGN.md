@@ -208,7 +208,7 @@ side away from the light. A duvet's turned-back top runs past both sides of the 
   with no threshold, leaf or swing arc. Rooms open off the living room where they share a wall
   with it, else off the room they do share one with. A suite's entry is its living room's
   sliding door, which the plan cuts only where the living room's longest outside wall runs 3.6 m
-  or more. With none, the entry is the suite's first inner door. Nothing stands in a door's swing.
+  or more. With none, the entry is the suite's first inner door. Nothing stands in a door's approach.
 - **Every room is lived in:** each has a purpose set where it would really go, the bed in the
   bedroom, the desks in the office, with plants round them, plus a lamp and, wherever one fits, a
   rug. A room with only decor reads as empty.
