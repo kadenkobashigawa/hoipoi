@@ -13,6 +13,9 @@ Commands
                             up a session.
     say "<line>"            the run's agent says, in one plain line, what the run is doing; the
                             widget shows it when the robot is hovered. run from inside the session.
+    drop                    the run's agent ends a pass robovac refused to start, so the session is
+                            not a robovac session and its later turns open no run. run from inside
+                            the session.
     live [--json]           the runs going now, oldest first.
     path                    where the log is.
 '''
@@ -49,6 +52,8 @@ NOTIFIED               = re.compile(r'<task-id>([^<\s]+)</task-id>')
 VIA_PROMPT, VIA_SKILL, VIA_AGAIN = 'prompt', 'skill', 'again'
 WHY_WAITING, WHY_QUIET           = 'waiting on you', 'went quiet'
 WHY_INTERRUPTED, WHY_CLOSED      = 'interrupted', 'session closed'
+WHY_DROPPED                      = 'did not run'
+NOT_A_SESSION                    = (WHY_CLOSED, WHY_DROPPED)
 
 
 def events() -> list[dict]:
@@ -98,7 +103,7 @@ def trim(lines: list[str]) -> None:
         rows.append(r)
         if r.get('event') == 'start' and r.get('via'):
             since[r.get('session')] = n
-        elif r.get('event') == 'end' and r.get('why') == WHY_CLOSED:
+        elif r.get('event') == 'end' and r.get('why') in NOT_A_SESSION:
             since.pop(r.get('session'), None)
     heard = last_heard(rows)
     first = {s: n for s, n in since.items() if n < cut and heard.get(s, 0) > time.time() - FORGET}
@@ -161,7 +166,7 @@ def known(rows: list[dict], sid: str, now: float) -> bool:
             continue
         if row.get('event') == 'start' and row.get('via') in (VIA_PROMPT, VIA_SKILL, VIA_AGAIN):
             on = True
-        elif row.get('event') == 'end' and row.get('why') == WHY_CLOSED:
+        elif row.get('event') == 'end' and row.get('why') in NOT_A_SESSION:
             on = False
     return on and now - last_heard(rows).get(sid, 0) < FORGET
 
@@ -482,6 +487,16 @@ def say(line: str, sid: str | None, now: float | None = None) -> bool:
         return True
 
 
+def drop(sid: str | None, now: float | None = None) -> bool:
+    with locked():
+        run = runs(events()).get(sid) if sid else None
+        if not run:
+            return False
+        append(dict(t=time.time() if now is None else now, session=sid, project=run.get('project'),
+                    event='end', why=WHY_DROPPED))
+        return True
+
+
 def main(argv: list[str]) -> int:
     if argv[1:2] == ['hook']:
         try:
@@ -492,6 +507,10 @@ def main(argv: list[str]) -> int:
     if argv[1:2] == ['say'] and len(argv) > 2:
         said = say(' '.join(argv[2:]), os.environ.get('CLAUDE_CODE_SESSION_ID'))
         print('noted' if said else 'no robovac run in this session, nothing noted')
+        return 0
+    if argv[1:2] == ['drop']:
+        dropped = drop(os.environ.get('CLAUDE_CODE_SESSION_ID'))
+        print('dropped' if dropped else 'no robovac run in this session, nothing dropped')
         return 0
     if argv[1:2] == ['live']:
         going = live()
